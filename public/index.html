@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Confession Wall | Share Your Thoughts</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <meta name="description" content="A personal blog sharing thoughts, stories and ideas">
+  <meta name="theme-color" content="#2d3748">
+</head>
+<body>
+  <div class="theme-toggle" aria-label="Toggle dark mode">
+    <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+    <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+  </div>
+
+  <div class="container">
+    <header class="site-header reveal-element">
+      <div class="header-content">
+        <h1 class="site-title">Confession Wall</h1>
+        <div class="account-actions">
+          <a href="#loginDialog" id="profileLink" class="profile-link">Log in</a>
+          <button type="button" id="logoutButton" class="logout-button" hidden>Log out</button>
+        </div>
+        <div class="site-tagline">
+          <p>A safe space to share your thoughts and feelings.</p>
+          <p class="author-text" style="font-family: var(--heading-font); color: var(--primary-color); font-size: 1.1rem; margin-top: 5px;">— siarli_0</p>
+          <div class="tagline-decoration">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+    </header>
+    
+    <main>
+      <section class="create-post-section reveal-element">
+        <div class="section-header">
+          <h2 class="section-title">Create New Post</h2>
+          <p class="section-subtitle">Share your thoughts with the world</p>
+        </div>
+        
+        <form id="postForm" class="post-form">
+          <div class="form-group">
+            <label for="content" class="form-label">Message</label>
+            <textarea id="content" name="content" maxlength="5000" placeholder="Write your message..." required></textarea>
+            <div class="input-underline"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="music-track" class="form-label">Music track (optional)</label>
+            <input type="text" id="music-track" placeholder="Search by song or paste a Spotify track ID" autocomplete="off">
+            <div class="input-underline"></div>
+            <small>Search by song or artist, paste a track ID or Spotify link, or leave it blank.</small>
+            <div id="music-results"></div>
+          </div>
+          
+          <button type="submit" class="btn-submit">
+            <span class="btn-text">Publish Post</span>
+            <div class="btn-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </div>
+          </button>
+        </form>
+      </section>
+      
+      <section class="posts-section reveal-element">
+        <div class="section-header">
+          <h2 class="section-title">Latest Posts</h2>
+          <p class="section-subtitle">Browse through thoughts and stories</p>
+        </div>
+        
+        <div id="posts" class="posts-grid"></div>
+      </section>
+    </main>
+    
+    <footer class="site-footer reveal-element">
+      <div class="footer-content">
+        <p class="copyright">&copy; <span id="current-year"></span> Thoughtscape</p>
+        <p class="tagline">Thoughtfully crafted with love</p>
+      </div>
+    </footer>
+  </div>
+
+  <dialog id="loginDialog" class="login-dialog" aria-labelledby="loginTitle">
+    <form id="loginForm" class="login-form">
+      <button type="button" id="closeLogin" class="dialog-close" aria-label="Close login">×</button>
+      <h2 id="loginTitle">Create your profile</h2>
+      <p>Your profile stays linked to this browser and appears with your posts.</p>
+      <div class="avatar-preview-wrap">
+        <img id="avatarPreview" class="avatar-preview" alt="Profile picture preview" hidden>
+        <span id="avatarPlaceholder" class="avatar-placeholder">Add photo</span>
+      </div>
+      <label for="profilePicture" class="form-label">Profile picture</label>
+      <input type="file" id="profilePicture" accept="image/*">
+      <label for="profileUsername" class="form-label">Username</label>
+      <input type="text" id="profileUsername" maxlength="80" autocomplete="nickname" required>
+      <p id="loginError" class="login-error" role="alert"></p>
+      <button type="submit" class="btn-submit">Save profile</button>
+    </form>
+  </dialog>
+  
+  <script>
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+    
+    const themeToggle = document.querySelector('.theme-toggle');
+    const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+
+    const currentTheme = localStorage.getItem('theme') || 
+                        (prefersDarkScheme.matches ? 'dark' : 'light');
+    
+    if (currentTheme === 'dark') {
+      document.body.classList.add('dark-theme');
+    }
+    
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark-theme');
+      
+      const theme = document.body.classList.contains('dark-theme') ? 'dark' : 'light';
+      localStorage.setItem('theme', theme);
+    });
+    
+    const revealElements = document.querySelectorAll('.reveal-element');
+    
+    const revealOnScroll = () => {
+      for (let i = 0; i < revealElements.length; i++) {
+        const elementTop = revealElements[i].getBoundingClientRect().top;
+        const elementVisible = 150;
+        
+        if (elementTop < window.innerHeight - elementVisible) {
+          revealElements[i].classList.add('active');
+        }
+      }
+    };
+    
+    window.addEventListener('scroll', revealOnScroll);
+    revealOnScroll();
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
